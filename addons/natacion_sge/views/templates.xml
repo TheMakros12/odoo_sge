@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <template id="natacion_sge.template_api_info" name="API Campeonatos SGE">
+            <t t-call="web.layout">
+                <t t-set="head_website"/>
+                <div class="container" style="margin-top:40px;">
+                    <h1>API REST — Federación de Natación SGE</h1>
+                    <p>Endpoints disponibles:</p>
+                    <ul>
+                        <li><a href="/natacion_sge/campeonatos">/natacion_sge/campeonatos</a> — Lista de campeonatos</li>
+                        <li>/natacion_sge/campeonatos/&lt;id&gt; — Detalle de un campeonato</li>
+                    </ul>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

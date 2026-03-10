@@ -1,0 +1,38 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_mejortiempo_list">
+            <field name="name">sge.mejortiempo.list</field>
+            <field name="model">natacion_sge.mejortiempo</field>
+            <field name="arch" type="xml">
+                <list string="Mejores tiempos">
+                    <field name="nadador_id"/>
+                    <field name="estilo_id"/>
+                    <field name="tiempo_formateado" string="Tiempo"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_mejortiempo_form">
+            <field name="name">sge.mejortiempo.form</field>
+            <field name="model">natacion_sge.mejortiempo</field>
+            <field name="arch" type="xml">
+                <form string="Mejor Tiempo">
+                    <sheet>
+                        <group>
+                            <field name="nadador_id"/>
+                            <field name="estilo_id"/>
+                            <field name="tiempo" string="Tiempo (seg)"/>
+                            <field name="tiempo_formateado" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_mejortiempo">
+            <field name="name">Mejores Tiempos</field>
+            <field name="res_model">natacion_sge.mejortiempo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

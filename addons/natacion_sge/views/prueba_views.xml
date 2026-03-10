@@ -1,0 +1,83 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_prueba_list">
+            <field name="name">sge.prueba.list</field>
+            <field name="model">natacion_sge.prueba</field>
+            <field name="arch" type="xml">
+                <list string="Pruebas">
+                    <field name="name"/>
+                    <field name="estilo_id"/>
+                    <field name="categoria_id"/>
+                    <field name="sesion_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_prueba_form">
+            <field name="name">sge.prueba.form</field>
+            <field name="model">natacion_sge.prueba</field>
+            <field name="arch" type="xml">
+                <form string="Prueba">
+                    <sheet>
+                        <group>
+                            <group string="Datos de la prueba">
+                                <field name="name"/>
+                                <field name="estilo_id"/>
+                                <field name="categoria_id"/>
+                                <field name="sesion_id"/>
+                            </group>
+                            <group string="Clasificación">
+                                <field name="primero_id" readonly="1"/>
+                                <field name="segundo_id" readonly="1"/>
+                                <field name="tercero_id" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Nadadores inscritos">
+                                <field name="nadador_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="categoria_id"/>
+                                        <field name="club_sge_id"/>
+                                        <field name="cuota_vigente" widget="boolean"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Series">
+                                <field name="serie_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="ganador_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_prueba_search">
+            <field name="name">sge.prueba.search</field>
+            <field name="model">natacion_sge.prueba</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="estilo_id"/>
+                    <field name="categoria_id"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter name="g_estilo" string="Estilo" context="{'group_by': 'estilo_id'}"/>
+                        <filter name="g_categoria" string="Categoría" context="{'group_by': 'categoria_id'}"/>
+                        <filter name="g_sesion" string="Sesión" context="{'group_by': 'sesion_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_prueba">
+            <field name="name">Pruebas</field>
+            <field name="res_model">natacion_sge.prueba</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

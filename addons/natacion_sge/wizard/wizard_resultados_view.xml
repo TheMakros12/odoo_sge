@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_wizard_resultados_form">
+            <field name="name">sge.wizard_resultados.form</field>
+            <field name="model">natacion_sge.wizard_resultados</field>
+            <field name="arch" type="xml">
+                <form string="Gestionar Resultados JSON">
+                    <sheet>
+                        <group>
+                            <field name="serie_id" readonly="1"/>
+                        </group>
+                        <p class="text-muted">
+                            Introduce los resultados en formato JSON. Ejemplo:<br/>
+                            <code>[{"nadador_id": 1, "tiempo": 65, "posicion": 1}, ...]</code>
+                        </p>
+                        <field name="datos_json" widget="ace" options="{'mode': 'json'}"/>
+                    </sheet>
+                    <footer>
+                        <button name="action_procesar_json" string="Procesar JSON" type="object" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_wizard_resultados">
+            <field name="name">Cargar Resultados JSON</field>
+            <field name="res_model">natacion_sge.wizard_resultados</field>
+            <field name="view_mode">form</field>
+            <field name="target" eval="'new'"/>
+        </record>
+    </data>
+</odoo>

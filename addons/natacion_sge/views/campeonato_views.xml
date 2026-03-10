@@ -1,0 +1,110 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_campeonato_list">
+            <field name="name">sge.campeonato.list</field>
+            <field name="model">natacion_sge.campeonato</field>
+            <field name="arch" type="xml">
+                <list string="Campeonatos">
+                    <field name="name"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+                    <field name="club_ids" widget="many2many_tags"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_campeonato_form">
+            <field name="name">sge.campeonato.form</field>
+            <field name="model">natacion_sge.campeonato</field>
+            <field name="arch" type="xml">
+                <form string="Campeonato">
+                    <header>
+                        <button name="%(natacion_sge.action_wizard_inscripcion)d" 
+                                string="Inscribir Nadadores" 
+                                type="action" 
+                                class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Nombre del campeonato"/></h1>
+                        </div>
+                        <group>
+                            <group string="Fechas">
+                                <field name="fecha_inicio"/>
+                                <field name="fecha_fin"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Clubes participantes">
+                                <field name="club_ids" widget="many2many_tags"/>
+                            </page>
+                            <page string="Nadadores inscritos">
+                                <field name="nadador_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="categoria_id"/>
+                                        <field name="club_sge_id"/>
+                                        <field name="cuota_vigente" widget="boolean"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Sesiones">
+                                <field name="sesion_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="fecha"/>
+                                        <field name="duracion_minutos"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Clasificación">
+                                <field name="clasificacion_html" widget="html"/>
+                            </page>
+                            <page string="Podios (Top 3)">
+                                <field name="best_results_ids">
+                                    <list>
+                                        <field name="nadador_id"/>
+                                        <field name="posicion" string="Puesto"/>
+                                        <field name="tiempo" string="Segundos"/>
+                                        <field name="serie_id" optional="show"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_campeonato_calendar">
+            <field name="name">sge.campeonato.calendar</field>
+            <field name="model">natacion_sge.campeonato</field>
+            <field name="arch" type="xml">
+                <calendar string="Campeonatos"
+                          date_start="fecha_inicio"
+                          date_stop="fecha_fin"
+                          color="name">
+                    <field name="name"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_campeonato_search">
+            <field name="name">sge.campeonato.search</field>
+            <field name="model">natacion_sge.campeonato</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="club_ids" string="Club"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_campeonato">
+            <field name="name">Campeonatos</field>
+            <field name="res_model">natacion_sge.campeonato</field>
+            <field name="view_mode">list,form,calendar</field>
+        </record>
+    </data>
+</odoo>

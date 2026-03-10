@@ -1,0 +1,166 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_nadador_list">
+            <field name="name">sge.nadador.list</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <list string="Nadadores" default_order="name">
+                    <field name="name" string="name"/>
+                    <field name="categoria_id"/>
+                    <field name="club_sge_id" string="Club"/>
+                    <field name="edad" string="Edad"/>
+                    <field name="cuota_vigente" widget="boolean" string="Cuota OK"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_nadador_form">
+            <field name="name">sge.nadador.form</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <form string="Nadador Federado">
+                    <header>
+                        <button string="Ver ficha completa" type="object"
+                            name="abrir_ficha_completa" class="btn-secondary"/>
+                        <button string="Registrar pago cuota" type="object"
+                            name="registrar_pago_cuota" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="text-uppercase text-muted small fw-bold">Perfil del Atleta</span>
+                            <h1 class="mt-0"><field name="name" placeholder="Nombre completo..."/></h1>
+                        </div>
+                        <group>
+                            <group string="Información">
+                                <field name="foto" widget="image" class="oe_avatar" nolabel="1"/>
+                                <field name="anio_nacimiento"/>
+                                <field name="edad" readonly="1"/>
+                                <field name="categoria_id"/>
+                                <field name="club_sge_id"/>
+                                <field name="es_nadador"/>
+                            </group>
+                            <group string="Cuota">
+                                <field name="fin_cuota" readonly="1"/>
+                                <field name="cuota_vigente" widget="boolean" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Mejores tiempos">
+                            <field name="mejortiempo_ids" nolabel="1">
+                                <list>
+                                    <field name="estilo_id"/>
+                                    <field name="tiempo_formateado" string="Tiempo"/>
+                                </list>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_nadador_kanban">
+            <field name="name">sge.nadador.kanban</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="categoria_id">
+                    <field name="name"/>
+                    <field name="foto"/>
+                    <field name="categoria_id"/>
+                    <field name="club_sge_id"/>
+                    <field name="cuota_vigente"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click p-3 d-flex align-items-center gap-3">
+                                <div class="o_kanban_image">
+                                    <img t-att-src="'/web/image/res.partner/' + record.id.raw_value + '/foto'"
+                                         class="sge_avatar_round shadow-sm" alt="Foto"
+                                         style="width:90px; height:90px;"/>
+                                </div>
+                                <div class="oe_kanban_details d-flex flex-column gap-1">
+                                    <strong class="fs-5 text-primary"><field name="name"/></strong>
+                                    <div class="text-muted small">
+                                        <i class="oi oi-group me-1"/> <t t-esc="record.club_sge_id.value"/>
+                                    </div>
+                                    <div class="mt-2">
+                                        <span t-if="record.cuota_vigente.raw_value" class="badge rounded-pill text-bg-success sge_badge_status">
+                                            Federado OK
+                                        </span>
+                                        <span t-if="!record.cuota_vigente.raw_value" class="badge rounded-pill text-bg-danger sge_badge_status">
+                                            Cuota Pendiente
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_nadador_search">
+            <field name="name">sge.nadador.search</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <search string="Buscar nadadores">
+                    <field name="name" string="name"/>
+                    <field name="categoria_id" string="Categoría"/>
+                    <field name="club_sge_id" string="Club"/>
+                    <filter string="Solo nadadores federados" name="solo_nadadores"
+                        domain="[('es_nadador','=',True)]"/>
+                    <filter string="Cuota vigente" name="cuota_ok"
+                        domain="[('cuota_vigente','=',True)]"/>
+                    <filter string="Cuota vencida" name="cuota_ko"
+                        domain="[('cuota_vigente','=',False),('es_nadador','=',True)]"/>
+                    <group expand="1" string="Agrupar por">
+                        <filter name="g_categoria" string="Categoría" context="{'group_by': 'categoria_id'}"/>
+                        <filter name="g_club" string="Club" context="{'group_by': 'club_sge_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_partner_form_inherit">
+            <field name="name">sge.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="inside">
+                    <group string="Datos de Natación SGE" invisible="not es_nadador">
+                        <group>
+                            <field name="es_nadador"/>
+                            <field name="anio_nacimiento"/>
+                            <field name="edad" readonly="1"/>
+                            <field name="categoria_id"/>
+                            <field name="club_sge_id"/>
+                        </group>
+                        <group>
+                            <field name="fin_cuota" readonly="1"/>
+                            <field name="progreso_cuota" widget="progressbar"
+                                options="{'max_value': 100}"/>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_nadador_debug">
+            <field name="name">DEBUG: Todos los Contactos</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_nadador">
+            <field name="name">Nadadores</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="domain">[('es_nadador','=',True)]</field>
+            <field name="search_view_id" ref="natacion_sge.v_nadador_search"/>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('natacion_sge.v_nadador_kanban')}),
+                (0, 0, {'view_mode': 'list',   'view_id': ref('natacion_sge.v_nadador_list')}),
+                (0, 0, {'view_mode': 'form',   'view_id': ref('natacion_sge.v_nadador_form')}),
+            ]"/>
+        </record>
+    </data>
+</odoo>

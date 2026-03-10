@@ -1,0 +1,67 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_sesion_list">
+            <field name="name">sge.sesion.list</field>
+            <field name="model">natacion_sge.sesion</field>
+            <field name="arch" type="xml">
+                <list string="Sesiones">
+                    <field name="name"/>
+                    <field name="fecha"/>
+                    <field name="campeonato_id"/>
+                    <field name="duracion_minutos" sum="Total Minutos"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_sesion_calendar">
+            <field name="name">sge.sesion.calendar</field>
+            <field name="model">natacion_sge.sesion</field>
+            <field name="arch" type="xml">
+                <calendar string="Sesiones" date_start="fecha" color="campeonato_id">
+                    <field name="name"/>
+                    <field name="campeonato_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_sesion_form">
+            <field name="name">sge.sesion.form</field>
+            <field name="model">natacion_sge.sesion</field>
+            <field name="arch" type="xml">
+                <form string="Sesión">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Nombre de la sesión"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="fecha"/>
+                                <field name="campeonato_id"/>
+                            </group>
+                            <group>
+                                <field name="duracion_minutos"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Pruebas">
+                                <field name="prueba_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="estilo_id"/>
+                                        <field name="categoria_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_sesion">
+            <field name="name">Sesiones</field>
+            <field name="res_model">natacion_sge.sesion</field>
+            <field name="view_mode">calendar,list,form</field>
+        </record>
+    </data>
+</odoo>

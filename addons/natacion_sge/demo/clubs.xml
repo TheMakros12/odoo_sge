@@ -1,0 +1,127 @@
+<odoo>
+    <data>
+
+
+        <record id="sge_club_1" model="natacion_sge.club">
+            <field name="name">MERCEDES AQUA TEAM</field>
+            <field name="localidad">Barcelona</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/01.png"/>
+        </record>
+
+        <record id="sge_club_2" model="natacion_sge.club">
+            <field name="name">FERRARI RED WAVE</field>
+            <field name="localidad">Madrid</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/02.png"/>
+        </record>
+
+        <record id="sge_club_3" model="natacion_sge.club">
+            <field name="name">MCLAREN SWIM PROJECT</field>
+            <field name="localidad">Valencia</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/03.png"/>
+        </record>
+
+        <record id="sge_club_4" model="natacion_sge.club">
+            <field name="name">RED BULL WATER RACERS</field>
+            <field name="localidad">Sevilla</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/04.png"/>
+        </record>
+
+        <record id="sge_club_5" model="natacion_sge.club">
+            <field name="name">ALPINE BLUE STREAM</field>
+            <field name="localidad">Bilbao</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/05.png"/>
+        </record>
+
+        <record id="sge_club_6" model="natacion_sge.club">
+            <field name="name">ASTON MARTIN AQUATIC</field>
+            <field name="localidad">Zaragoza</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/06.png"/>
+        </record>
+
+        <record id="sge_club_7" model="natacion_sge.club">
+            <field name="name">WILLIAMS DEEP SPEED</field>
+            <field name="localidad">Málaga</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/07.png"/>
+        </record>
+
+        <record id="sge_club_8" model="natacion_sge.club">
+            <field name="name">SAUBER SHARKS</field>
+            <field name="localidad">Granada</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/08.png"/>
+        </record>
+
+        <record id="sge_club_9" model="natacion_sge.club">
+            <field name="name">LOTUS RIVER TEAM</field>
+            <field name="localidad">Vigo</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/09.png"/>
+        </record>
+
+        <record id="sge_club_10" model="natacion_sge.club">
+            <field name="name">RENAULT OCEAN DRIVE</field>
+            <field name="localidad">Santander</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/10.png"/>
+        </record>
+
+        <record id="sge_club_11" model="natacion_sge.club">
+            <field name="name">JORDAN SPLASH FORCE</field>
+            <field name="localidad">Alicante</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/11.png"/>
+        </record>
+
+        <record id="sge_club_12" model="natacion_sge.club">
+            <field name="name">HONDA HYDRO DYNAMICS</field>
+            <field name="localidad">Córdoba</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/12.png"/>
+        </record>
+
+        <record id="sge_club_13" model="natacion_sge.club">
+            <field name="name">TORO ROSSO SEA RUNNERS</field>
+            <field name="localidad">Oviedo</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/13.png"/>
+        </record>
+
+        <record id="sge_club_14" model="natacion_sge.club">
+            <field name="name">MINARDI WAVE RIDERS</field>
+            <field name="localidad">Pamplona</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/14.png"/>
+        </record>
+
+        <record id="sge_club_15" model="natacion_sge.club">
+            <field name="name">BRABHAM WATERWORKS</field>
+            <field name="localidad">Salamanca</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/15.png"/>
+        </record>
+
+        <record id="sge_club_16" model="natacion_sge.club">
+            <field name="name">BENETTON AQUA COLORS</field>
+            <field name="localidad">Burgos</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/16.png"/>
+        </record>
+
+        <record id="sge_club_17" model="natacion_sge.club">
+            <field name="name">TOYOTA TIDAL PERFORMANCE</field>
+            <field name="localidad">Toledo</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/17.png"/>
+        </record>
+
+        <record id="sge_club_18" model="natacion_sge.club">
+            <field name="name">BRAWN GP STREAMLINE</field>
+            <field name="localidad">León</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/18.png"/>
+        </record>
+
+        <record id="sge_club_19" model="natacion_sge.club">
+            <field name="name">HAAS WATER ENGINEERING</field>
+            <field name="localidad">Murcia</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/19.png"/>
+        </record>
+
+        <record id="sge_club_20" model="natacion_sge.club">
+            <field name="name">ARROWS HYDRO RACERS</field>
+            <field name="localidad">Valladolid</field>
+            <field name="imagen" type="base64" file="natacion_sge/demo/escudos/20.jpg"/>
+        </record>
+
+
+    </data>
+</odoo>

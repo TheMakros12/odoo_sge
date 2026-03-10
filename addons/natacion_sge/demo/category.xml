@@ -1,0 +1,37 @@
+<odoo>
+    <data>
+
+
+        <record id="sge_categoria_1" model="natacion_sge.categoria">
+            <field name="name">JOVEN_ADULTO</field>
+            <field name="edad_minima">18</field>
+            <field name="edad_maxima">25</field>
+        </record>
+
+        <record id="sge_categoria_2" model="natacion_sge.categoria">
+            <field name="name">ADULTO</field>
+            <field name="edad_minima">26</field>
+            <field name="edad_maxima">35</field>
+        </record>
+
+        <record id="sge_categoria_3" model="natacion_sge.categoria">
+            <field name="name">ADULTO_MADURO</field>
+            <field name="edad_minima">36</field>
+            <field name="edad_maxima">45</field>
+        </record>
+
+        <record id="sge_categoria_4" model="natacion_sge.categoria">
+            <field name="name">VETERANO</field>
+            <field name="edad_minima">46</field>
+            <field name="edad_maxima">55</field>
+        </record>
+
+        <record id="sge_categoria_5" model="natacion_sge.categoria">
+            <field name="name">SENIOR</field>
+            <field name="edad_minima">56</field>
+            <field name="edad_maxima">65</field>
+        </record>
+
+
+    </data>
+</odoo>

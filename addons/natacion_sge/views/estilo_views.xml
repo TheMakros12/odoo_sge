@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_estilo_list">
+            <field name="name">sge.estilo.list</field>
+            <field name="model">natacion_sge.estilo</field>
+            <field name="arch" type="xml">
+                <list string="Estilos">
+                    <field name="name"/>
+                    <field name="mejores_nadadores_ids" widget="many2many_tags"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_estilo_form">
+            <field name="name">sge.estilo.form</field>
+            <field name="model">natacion_sge.estilo</field>
+            <field name="arch" type="xml">
+                <form string="Estilo">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Nombre del estilo"/></h1>
+                        </div>
+                        <group string="Mejores nadadores por categoría">
+                            <field name="mejores_nadadores_ids" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_estilo_search">
+            <field name="name">sge.estilo.search</field>
+            <field name="model">natacion_sge.estilo</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Estilo"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_estilo">
+            <field name="name">Estilos</field>
+            <field name="res_model">natacion_sge.estilo</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

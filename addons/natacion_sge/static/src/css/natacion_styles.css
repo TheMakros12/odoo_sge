@@ -1,0 +1,72 @@
+/* Custom Styles for Natacion SGE - Odoo 18 Premium Look */
+
+.o_kanban_view .o_kanban_record {
+    border: none !important;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 16px !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    margin-bottom: 16px !important;
+}
+
+.o_kanban_view .o_kanban_record:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Club Ribbon / Medal Colors */
+.sge_medal_1 {
+    border-left: 6px solid #FFD700 !important;
+    background: linear-gradient(90deg, #fffcf0 0%, #ffffff 100%) !important;
+}
+
+.sge_medal_2 {
+    border-left: 6px solid #C0C0C0 !important;
+    background: linear-gradient(90deg, #f8f9fa 0%, #ffffff 100%) !important;
+}
+
+.sge_medal_3 {
+    border-left: 6px solid #CD7F32 !important;
+    background: linear-gradient(90deg, #fdf5f0 0%, #ffffff 100%) !important;
+}
+
+/* Swimmer Profile Aesthetics */
+.sge_swimmer_card {
+    padding: 12px;
+}
+
+.sge_avatar_round {
+    border-radius: 12px !important;
+    border: 3px solid #f8f9fa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    object-fit: contain;
+    background: white;
+}
+
+.sge_avatar_circle {
+    border-radius: 50% !important;
+    border: 3px solid #f8f9fa;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+.sge_badge_status {
+    border-radius: 20px !important;
+    padding: 4px 12px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+}
+
+/* Form View Polish */
+.o_form_view .oe_title h1 {
+    color: #1a237e;
+    font-weight: 700;
+}
+
+.o_form_view .o_horizontal_separator {
+    color: #3949ab !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #e8eaf6 !important;
+}

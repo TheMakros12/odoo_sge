@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_wizard_inscripcion_form">
+            <field name="name">sge.wizard_inscripcion.form</field>
+            <field name="model">natacion_sge.wizard_inscripcion</field>
+            <field name="arch" type="xml">
+                <form string="Inscripción de Nadadores">
+                    <sheet>
+                        <group>
+                            <field name="campeonato_id" readonly="1"/>
+                            <field name="club_ids" invisible="1"/>
+                        </group>
+                        <field name="linea_ids">
+                            <list editable="bottom" decoration-danger="cuota_vigente==False">
+                                <field name="nadador_id"/>
+                                <field name="club_id"/>
+                                <field name="cuota_vigente"/>
+                            </list>
+                        </field>
+                    </sheet>
+                    <footer>
+                        <button name="action_inscribir" string="Inscribir" type="object" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_wizard_inscripcion">
+            <field name="name">Inscribir Nadadores</field>
+            <field name="res_model">natacion_sge.wizard_inscripcion</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

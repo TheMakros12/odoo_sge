@@ -1,0 +1,67 @@
+<odoo>
+    <data>
+
+        <menuitem name="natacion_sge" id="natacion_sge.menu_principal"
+                  web_icon="natacion_sge,static/description/icon.png"/>
+
+
+        <menuitem name="Configuración" id="natacion_sge.menu_config"
+                  parent="natacion_sge.menu_principal" sequence="10"/>
+
+        <menuitem name="Categorías" id="natacion_sge.menu_categoria"
+                  parent="natacion_sge.menu_config"
+                  action="natacion_sge.action_categoria" sequence="1"/>
+
+        <menuitem name="Estilos" id="natacion_sge.menu_estilo"
+                  parent="natacion_sge.menu_config"
+                  action="natacion_sge.action_estilo" sequence="2"/>
+
+
+        <menuitem name="Federación" id="natacion_sge.menu_federacion"
+                  parent="natacion_sge.menu_principal" sequence="20"/>
+
+        <menuitem name="Clubes" id="natacion_sge.menu_club"
+                  parent="natacion_sge.menu_federacion"
+                  action="natacion_sge.action_club" sequence="1"/>
+
+        <menuitem name="Nadadores" id="natacion_sge.menu_nadador"
+                  parent="natacion_sge.menu_federacion"
+                  action="natacion_sge.action_nadador" sequence="2"/>
+
+        <menuitem name="DEBUG: Todos los Partners" id="natacion_sge.menu_nadador_debug"
+                  parent="natacion_sge.menu_config"
+                  action="natacion_sge.action_nadador_debug" sequence="100"/>
+
+        <menuitem name="Mejores Tiempos" id="natacion_sge.menu_mejortiempo"
+                  parent="natacion_sge.menu_federacion"
+                  action="natacion_sge.action_mejortiempo" sequence="3"/>
+
+
+        <menuitem name="Competición" id="natacion_sge.menu_competicion"
+                  parent="natacion_sge.menu_principal" sequence="30"/>
+
+        <menuitem name="Campeonatos" id="natacion_sge.menu_campeonato"
+                  parent="natacion_sge.menu_competicion"
+                  action="natacion_sge.action_campeonato" sequence="1"/>
+
+        <menuitem name="Asistente Nuevo Campeonato" id="natacion_sge.menu_wizard_crear_campeonato"
+                  parent="natacion_sge.menu_competicion"
+                  action="natacion_sge.action_wizard_crear_campeonato" sequence="2"/>
+
+        <menuitem name="Sesiones" id="natacion_sge.menu_sesion"
+                  parent="natacion_sge.menu_competicion"
+                  action="natacion_sge.action_sesion" sequence="2"/>
+
+        <menuitem name="Pruebas" id="natacion_sge.menu_prueba"
+                  parent="natacion_sge.menu_competicion"
+                  action="natacion_sge.action_prueba" sequence="3"/>
+
+        <menuitem name="Series" id="natacion_sge.menu_serie"
+                  parent="natacion_sge.menu_competicion"
+                  action="natacion_sge.action_serie" sequence="4"/>
+
+        <menuitem name="Resultados" id="natacion_sge.menu_resultado"
+                  parent="natacion_sge.menu_competicion"
+                  action="natacion_sge.action_resultado" sequence="5"/>
+    </data>
+</odoo>

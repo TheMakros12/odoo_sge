@@ -1,0 +1,54 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_resultado_list">
+            <field name="name">sge.resultado.list</field>
+            <field name="model">natacion_sge.resultado</field>
+            <field name="arch" type="xml">
+                <list string="Resultados" default_order="posicion asc">
+                    <field name="posicion" string="Pos."/>
+                    <field name="nadador_id"/>
+                    <field name="serie_id"/>
+                    <field name="tiempo" string="Tiempo (seg)"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_resultado_form">
+            <field name="name">sge.resultado.form</field>
+            <field name="model">natacion_sge.resultado</field>
+            <field name="arch" type="xml">
+                <form string="Resultado">
+                    <sheet>
+                        <group>
+                            <field name="nadador_id"/>
+                            <field name="serie_id"/>
+                            <field name="tiempo" string="Tiempo (seg)"/>
+                            <field name="posicion"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_resultado_search">
+            <field name="name">sge.resultado.search</field>
+            <field name="model">natacion_sge.resultado</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nadador_id"/>
+                    <field name="serie_id"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter name="g_serie" string="Serie" context="{'group_by': 'serie_id'}"/>
+                        <filter name="g_posicion" string="Posición" context="{'group_by': 'posicion'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_resultado">
+            <field name="name">Resultados</field>
+            <field name="res_model">natacion_sge.resultado</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

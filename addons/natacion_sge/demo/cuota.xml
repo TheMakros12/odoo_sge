@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+
+        <record id="producto_cuota_sge" model="product.product">
+            <field name="name">Cuota anual SGE</field>
+            <field name="type">service</field>
+        </record>
+
+    </data>
+</odoo>

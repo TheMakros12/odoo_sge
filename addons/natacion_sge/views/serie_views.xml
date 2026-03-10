@@ -1,0 +1,52 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_serie_list">
+            <field name="name">sge.serie.list</field>
+            <field name="model">natacion_sge.serie</field>
+            <field name="arch" type="xml">
+                <list string="Series">
+                    <field name="name"/>
+                    <field name="prueba_id"/>
+                    <field name="ganador_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_serie_form">
+            <field name="name">sge.serie.form</field>
+            <field name="model">natacion_sge.serie</field>
+            <field name="arch" type="xml">
+                <form string="Serie">
+                    <header>
+                        <button name="%(natacion_sge.action_wizard_resultados)d" 
+                                string="Gestionar Resultados JSON" 
+                                type="action" 
+                                class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="prueba_id"/>
+                            <field name="ganador_id" readonly="1"/>
+                        </group>
+                        <group string="Resultados">
+                            <field name="resultado_ids" nolabel="1">
+                                <list>
+                                    <field name="nadador_id"/>
+                                    <field name="tiempo" string="Tiempo (seg)"/>
+                                    <field name="posicion"/>
+                                </list>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_serie">
+            <field name="name">Series</field>
+            <field name="res_model">natacion_sge.serie</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

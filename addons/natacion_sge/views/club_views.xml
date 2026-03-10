@@ -1,0 +1,165 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="natacion_sge.v_club_list">
+            <field name="name">sge.club.list</field>
+            <field name="model">natacion_sge.club</field>
+            <field name="arch" type="xml">
+                <list string="Clubes" decoration-bf="posicion &lt;= 3" decoration-warning="posicion == 1" decoration-info="posicion in (2,3)">
+                    <field name="medalla" string=" "/>
+                    <field name="posicion" string="Pos."/>
+                    <field name="name" string="Club"/>
+                    <field name="localidad"/>
+                    <field name="puntos" sum="Total Puntos"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_club_form">
+            <field name="name">sge.club.form</field>
+            <field name="model">natacion_sge.club</field>
+            <field name="arch" type="xml">
+                <form string="Club">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box"/>
+                        <field name="imagen" widget="image" class="oe_avatar" options="{'preview_image': 'imagen'}"/>
+                        <div class="oe_title">
+                            <span class="text-uppercase text-muted small fw-bold">Club de Natación</span>
+                            <h1 class="mt-0"><field name="name" placeholder="Nombre del club..."/></h1>
+                            <div class="d-flex align-items-center gap-3 mt-2">
+                                <span class="badge rounded-pill text-bg-primary p-2 px-3 fs-6">
+                                    <i class="oi oi-trophy me-1"/> <field name="puntos"/> Puntos
+                                </span>
+                                <span class="badge rounded-pill text-bg-warning p-2 px-3 fs-6">
+                                    Ranking: #<field name="posicion"/>
+                                </span>
+                            </div>
+                        </div>
+                        <group class="mt-4">
+                            <group string="Ubicación y Contacto">
+                                <field name="localidad" widget="char" placeholder="Sede central..."/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Nadadores (por Categoría)">
+                                <field name="socio_ids" mode="kanban" context="{'default_club_sge_id': id}">
+                                    <kanban default_group_by="categoria_id">
+                                        <field name="id"/>
+                                        <field name="name"/>
+                                        <field name="foto"/>
+                                        <field name="categoria_id"/>
+                                        <field name="cuota_vigente"/>
+                                        <templates>
+                                            <t t-name="kanban-box">
+                                                <div class="oe_kanban_global_click d-flex">
+                                                    <div class="o_kanban_image me-2">
+                                                        <img t-att-src="'/web/image/res.partner/' + record.id.raw_value + '/foto'" 
+                                                             alt="Foto" class="o_image_64_max"/>
+                                                    </div>
+                                                    <div class="oe_kanban_details">
+                                                        <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                                        <div>
+                                                            <span t-if="record.cuota_vigente.raw_value" class="badge text-bg-success">Cuota OK</span>
+                                                            <span t-if="!record.cuota_vigente.raw_value" class="badge text-bg-danger">Cuota Vencida</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </page>
+                            <page string="Mejores Tiempos (por Estilo)">
+                                <field name="mejor_tiempo_ids_calc" mode="kanban">
+                                    <kanban default_group_by="estilo_id">
+                                        <field name="nadador_id"/>
+                                        <field name="estilo_id"/>
+                                        <field name="tiempo_formateado"/>
+                                        <field name="nadador_id"/>
+                                        <templates>
+                                            <t t-name="kanban-box">
+                                                <div class="oe_kanban_global_click p-2">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <strong class="text-primary"><t t-esc="record.nadador_id.value"/></strong>
+                                                        <span class="badge rounded-pill text-bg-indigo"><t t-esc="record.tiempo_formateado.value"/></span>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_club_kanban">
+            <field name="name">sge.club.kanban</field>
+            <field name="model">natacion_sge.club</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="localidad"/>
+                    <field name="imagen"/>
+                    <field name="puntos"/>
+                    <field name="posicion"/>
+                    <field name="medalla"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-att-class="'oe_kanban_global_click p-3 d-flex flex-column align-items-center ' + (record.posicion.raw_value &lt;= 3 ? 'sge_medal_' + record.posicion.raw_value : '')">
+                                <div class="o_kanban_image mb-2 text-center">
+                                    <img t-att-src="'/web/image/natacion_sge.club/' + record.id.raw_value + '/imagen'"
+                                         class="shadow-sm sge_avatar_round"
+                                         style="width:110px; height:110px;"/>
+                                </div>
+                                <div class="text-center">
+                                    <h4 class="mb-1 fw-bold text-primary"><field name="name"/></h4>
+                                    <div class="text-muted mb-2">
+                                        <i class="oi oi-location-pin me-1"/> <t t-esc="record.localidad.value"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center gap-2">
+                                        <span class="badge rounded-pill text-bg-indigo p-2 px-3">
+                                            <t t-esc="record.puntos.value"/> pts
+                                        </span>
+                                        <span t-if="record.posicion.raw_value &lt;= 3" class="fs-4">
+                                            <t t-esc="record.medalla.value"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="natacion_sge.v_club_search">
+            <field name="name">sge.club.search</field>
+            <field name="model">natacion_sge.club</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="localidad"/>
+                    <group expand="1" string="Agrupar por">
+                        <filter name="group_localidad" string="Localidad" context="{'group_by': 'localidad'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="natacion_sge.action_club">
+            <field name="name">Clubes</field>
+            <field name="res_model">natacion_sge.club</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('natacion_sge.v_club_kanban')}),
+                (0, 0, {'view_mode': 'list',   'view_id': ref('natacion_sge.v_club_list')}),
+                (0, 0, {'view_mode': 'form',   'view_id': ref('natacion_sge.v_club_form')}),
+            ]"/>
+        </record>
+    </data>
+</odoo>

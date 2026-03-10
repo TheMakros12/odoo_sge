@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sge_categoria,natacion_sge.categoria,model_natacion_sge_categoria,base.group_user,1,1,1,1
+access_sge_estilo,natacion_sge.estilo,model_natacion_sge_estilo,base.group_user,1,1,1,1
+access_sge_club,natacion_sge.club,model_natacion_sge_club,base.group_user,1,1,1,1
+access_sge_mejortiempo,natacion_sge.mejortiempo,model_natacion_sge_mejortiempo,base.group_user,1,1,1,1
+access_sge_campeonato,natacion_sge.campeonato,model_natacion_sge_campeonato,base.group_user,1,1,1,1
+access_sge_sesion,natacion_sge.sesion,model_natacion_sge_sesion,base.group_user,1,1,1,1
+access_sge_prueba,natacion_sge.prueba,model_natacion_sge_prueba,base.group_user,1,1,1,1
+access_sge_serie,natacion_sge.serie,model_natacion_sge_serie,base.group_user,1,1,1,1
+access_sge_resultado,natacion_sge.resultado,model_natacion_sge_resultado,base.group_user,1,1,1,1
